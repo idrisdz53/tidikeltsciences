@@ -4,6 +4,7 @@ import { MainLayout } from '@/layouts/MainLayout';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { getLessonsBySubject, getSubjectBySlug } from '@/services/contentService';
+import { HeroIllustration } from '@/components/learning/HeroIllustration';
 import { labels } from '@/data/labels';
 
 export function HomePage() {
@@ -12,28 +13,34 @@ export function HomePage() {
 
   return (
     <MainLayout>
-      {/* Editorial Hero */}
-      <section className="border-b border-hairline pb-14 pt-4 sm:pb-20 sm:pt-8">
-        <p className="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-sage">
-          Academic Biology Platform · USTHB
-        </p>
-        <h1 className="max-w-3xl font-serif text-3xl font-semibold leading-tight text-ink sm:text-5xl">
-          Clear, structured biology courses, résumés, and TD/TP resources.
-        </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-          Built for university biology students to revise efficiently—organized by
-          module, chapter, and lesson with concise summaries, diagrams, and worked
-          practice sheets.
-        </p>
+      {/* Editorial Hero (2-Column Balanced Split on Desktop) */}
+      <section className="grid grid-cols-1 gap-10 border-b border-hairline pb-14 pt-4 sm:pb-20 sm:pt-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-12">
+        <div>
+          <p className="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-sage">
+            Academic Biology Platform · USTHB
+          </p>
+          <h1 className="max-w-2xl font-serif text-3xl font-semibold leading-tight text-ink sm:text-5xl">
+            Clear, structured biology courses, résumés, and TD/TP resources.
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            Built for university biology students to revise efficiently—organized by
+            module, chapter, and lesson with concise summaries, diagrams, and worked
+            practice sheets.
+          </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Button to="/courses/genetics" variant="primary">
-            {labels.actions.exploreGenetics}
-            <ArrowRight size={16} strokeWidth={1.75} />
-          </Button>
-          <Button to="/td-tp" variant="secondary">
-            {labels.actions.browseTdTp}
-          </Button>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button to="/courses/genetics" variant="primary">
+              {labels.actions.exploreGenetics}
+              <ArrowRight size={16} strokeWidth={1.75} />
+            </Button>
+            <Button to="/td-tp" variant="secondary">
+              {labels.actions.browseTdTp}
+            </Button>
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-[360px] lg:ms-auto lg:me-0">
+          <HeroIllustration />
         </div>
       </section>
 
