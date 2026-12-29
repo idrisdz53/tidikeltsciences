@@ -40,4 +40,36 @@
     font-family: var(--font-serif);
     color: var(--color-ink);
   }
+
+  /* Custom DNA cursor on desktop pointers (falls back cleanly on touch devices) */
+  @media (pointer: fine) {
+    html,
+    body {
+      cursor: url('/cursors/dna-default.svg') 6 6, auto;
+    }
+
+    a,
+    button,
+    summary,
+    select,
+    [role="button"],
+    [role="radio"],
+    label[for] {
+      cursor: url('/cursors/dna-pointer.svg') 6 6, pointer;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    textarea {
+      cursor: text;
+    }
+
+    button:disabled,
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      cursor: not-allowed;
+    }
+  }
 }
