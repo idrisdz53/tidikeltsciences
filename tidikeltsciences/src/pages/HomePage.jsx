@@ -2,104 +2,141 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, FileText, PlayCircle } from 'lucide-react';
 import { MainLayout } from '@/layouts/MainLayout';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
-import { getLessonsBySubject, getSubjectBySlug } from '@/services/contentService';
 import { HeroIllustration } from '@/components/learning/HeroIllustration';
+import { LessonShowcase } from '@/components/learning/LessonShowcase';
+import {
+  getAllLevels,
+  getLessonsBySubject,
+  getSubjectBySlug,
+  getTdTpResources,
+} from '@/services/contentService';
 import { labels } from '@/data/labels';
 
 export function HomePage() {
   const genetics = getSubjectBySlug('genetics');
   const geneticsLessons = getLessonsBySubject('genetics');
+  const allLevels = getAllLevels();
+  const geneticsResources = getTdTpResources({ subjectSlug: 'genetics' });
 
   return (
     <MainLayout>
       {/* Editorial Hero (2-Column Balanced Split on Desktop) */}
-      <section className="grid grid-cols-1 gap-10 border-b border-hairline pb-14 pt-4 sm:pb-20 sm:pt-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-12">
+      <section className="grid grid-cols-1 gap-10 border-b border-hairline pb-16 pt-4 sm:pb-24 sm:pt-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-14">
         <div>
           <p className="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-sage">
             Academic Biology Platform · USTHB
           </p>
-          <h1 className="max-w-2xl font-serif text-3xl font-semibold leading-tight text-ink sm:text-5xl">
+          <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[54px]">
             Clear, structured biology courses, résumés, and TD/TP resources.
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
             Built for university biology students to revise efficiently—organized by
-            module, chapter, and lesson with concise summaries, diagrams, and worked
-            practice sheets.
+            LMD level, chapter, and lesson with concise summaries, diagrams, and
+            worked practice sheets.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button to="/courses/genetics" variant="primary">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Link
+              to="/courses/genetics"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-forest bg-forest px-6 py-3 text-sm font-medium text-canvas transition-colors duration-150 hover:bg-forest-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
+            >
               {labels.actions.exploreGenetics}
-              <ArrowRight size={16} strokeWidth={1.75} />
-            </Button>
-            <Button to="/td-tp" variant="secondary">
+              <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/td-tp"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors duration-150 hover:border-forest hover:text-forest focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
+            >
               {labels.actions.browseTdTp}
-            </Button>
+            </Link>
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[360px] lg:ms-auto lg:me-0">
+        <div className="mx-auto w-full max-w-[360px] lg:me-0 lg:ms-auto">
           <HeroIllustration />
         </div>
       </section>
 
-      {/* Featured Active Module */}
+      {/* Interactive Numbered Genetics Showcase */}
       {genetics && (
-        <section className="py-14 sm:py-16">
-          <p className="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-gold">
-            Featured Module · Version 1
-          </p>
-
-          <div className="rounded-[8px] border border-hairline border-t-[3px] border-t-forest bg-surface p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+        <section className="py-16 sm:py-24">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="mb-3 flex flex-wrap items-center gap-2.5">
                 <Badge variant="active">{labels.status.active}</Badge>
-                <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                <span className="font-mono text-xs uppercase tracking-widest text-gold">
                   {genetics.level} · {genetics.university}
                 </span>
               </div>
-              <span className="font-mono text-xs text-ink-muted">
-                {genetics.lessonCount} Core Lessons · {genetics.tdTpCount} TD/TP Sheets
-              </span>
-            </div>
-
-            <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div className="max-w-2xl">
-                <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-                  {genetics.title}{' '}
-                  <span className="font-sans text-base font-normal text-sage">
-                    ({genetics.frenchTitle})
-                  </span>
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
-                  {genetics.description}
-                </p>
-
-                {/* Quick Topic Links */}
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {geneticsLessons.map((lesson) => (
-                    <Link
-                      key={lesson.id}
-                      to={`/courses/genetics/${lesson.slug}`}
-                      className="rounded-[6px] border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-forest hover:text-forest"
-                    >
-                      {String(lesson.order).padStart(2, '0')}. {lesson.title}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div className="shrink-0">
-                <Button to="/courses/genetics" variant="primary">
-                  Open Module
-                  <ArrowRight size={16} strokeWidth={1.75} />
-                </Button>
-              </div>
+              <h2 className="font-serif text-3xl font-semibold leading-tight text-ink sm:text-5xl">
+                Inside {genetics.title}
+              </h2>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+                {genetics.description} Select any lesson below to preview its résumé
+                and jump straight into studying.
+              </p>
             </div>
           </div>
+
+          <LessonShowcase subject={genetics} lessons={geneticsLessons} />
         </section>
       )}
+
+      {/* Calm Academic Bento Overview Strip */}
+      <section className="border-t border-hairline py-16 sm:py-20">
+        <div className="mb-10">
+          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-widest text-sage">
+            Platform Snapshot
+          </p>
+          <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
+            Built for the LMD Path
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="flex flex-col justify-between rounded-[8px] border border-hairline bg-surface p-7">
+            <p className="font-mono text-5xl font-medium tracking-tight text-ink">
+              {String(allLevels.length).padStart(2, '0')}
+            </p>
+            <div className="mt-8">
+              <h3 className="text-base font-semibold text-ink">
+                Study Levels Mapped
+              </h3>
+              <p className="mt-1 text-sm text-ink-muted">
+                L1, L2, L3, Master 1 &amp; Master 2 — focused on L2 Licence now.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-[8px] border border-forest/40 bg-sage-tint p-7">
+            <p className="font-mono text-5xl font-medium tracking-tight text-forest">
+              {String(geneticsLessons.length).padStart(2, '0')}
+            </p>
+            <div className="mt-8">
+              <h3 className="text-base font-semibold text-ink">
+                Core Genetics Lessons
+              </h3>
+              <p className="mt-1 text-sm text-ink-muted">
+                Structured résumés, diagram slots, video placeholders &amp; quizzes.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-[8px] border border-gold/40 bg-gold-tint p-7">
+            <p className="font-mono text-5xl font-medium tracking-tight text-gold">
+              {String(geneticsResources.length).padStart(2, '0')}
+            </p>
+            <div className="mt-8">
+              <h3 className="text-base font-semibold text-ink">
+                TD / TP Sheets Ready
+              </h3>
+              <p className="mt-1 text-sm text-ink-muted">
+                Filterable tutorial sets, lab protocols &amp; worked corrections.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* How It Works (3 Clean Editorial Columns) */}
       <section className="border-t border-hairline pt-14">
@@ -124,7 +161,7 @@ export function HomePage() {
               <span>02 · VISUAL EXPLANATIONS</span>
             </div>
             <h3 className="text-base font-semibold text-ink">
-              Video Lessons & Diagrams
+              Video Lessons &amp; Diagrams
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               Every topic pairs written notes with a dedicated video slot, scientific
@@ -138,13 +175,23 @@ export function HomePage() {
               <span>03 · EXAM PREPARATION</span>
             </div>
             <h3 className="text-base font-semibold text-ink">
-              TD & TP Resource Hub
+              TD &amp; TP Resource Hub
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               Direct access to Travaux Dirigés, lab protocols (TP), and worked
               corrections in one filterable index.
             </p>
           </div>
+        </div>
+
+        <div className="mt-10">
+          <Link
+            to="/courses"
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-6 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-forest hover:text-forest"
+          >
+            All Courses &amp; Levels
+            <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </MainLayout>
