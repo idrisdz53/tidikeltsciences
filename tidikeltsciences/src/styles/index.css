@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color Tokens */
-  --color-canvas: #F8F6F0;
-  --color-surface: #FFFFFF;
-  --color-subtle: #EFECE3;
+  /* Color Tokens — Deep Navy & Luminous DNA Blue Palette */
+  --color-canvas: #040D21;
+  --color-surface: #0B1B38;
+  --color-subtle: #10264A;
 
-  --color-forest: #1B3B2B;
-  --color-forest-hover: #132B1F;
+  --color-forest: #5CA8FF;
+  --color-forest-hover: #7DBBFF;
 
-  --color-sage: #4A6657;
-  --color-sage-tint: #E7EFEA;
+  --color-sage: #78C7E8;
+  --color-sage-tint: #112A4C;
 
-  --color-gold: #9E7B2F;
-  --color-gold-tint: #F7F1E1;
+  --color-gold: #DFC072;
+  --color-gold-tint: #25211A;
 
-  --color-ink: #1E2421;
-  --color-ink-muted: #525C56;
+  --color-ink: #EEF4FF;
+  --color-ink-muted: #A3B8D6;
 
-  --color-hairline: #DDD8CC;
-  --color-error: #9B2C2C;
-  --color-error-tint: #FDF2F2;
+  --color-hairline: #1E3A66;
+  --color-error: #F87171;
+  --color-error-tint: #2B141A;
 
   /* Typography Tokens */
   --font-serif: "Playfair Display", Georgia, serif;
@@ -33,6 +33,7 @@
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    color-scheme: dark;
     scroll-behavior: smooth;
   }
 

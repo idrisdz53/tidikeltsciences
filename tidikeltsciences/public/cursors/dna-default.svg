@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <g transform="translate(16 16) rotate(-45)">
-    <!-- Outer ivory/white halo so cursor stays visible on both light and dark buttons -->
-    <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Deep navy halo so cursor stays visible on both dark navy canvas and bright blue buttons -->
+    <g fill="none" stroke="#040D21" stroke-linecap="round" stroke-linejoin="round">
       <line x1="-4.2" y1="-8" x2="4.2" y2="-8" stroke-width="4" />
       <line x1="-4.2" y1="8" x2="4.2" y2="8" stroke-width="4" />
       <path d="M 0 -13 C -7 -10, -7 -4, 0 0 C 7 4, 7 10, 0 13" stroke-width="5.2" />
       <path d="M 0 -13 C 7 -10, 7 -4, 0 0 C -7 4, -7 10, 0 13" stroke-width="5.2" />
-      <circle cx="0" cy="-14.2" r="2.2" fill="#FFFFFF" stroke="none" />
+      <circle cx="0" cy="-14.2" r="2.4" fill="#040D21" stroke="none" />
     </g>
 
     <!-- Base-pair rungs -->
     <g stroke-linecap="round" stroke-width="1.8">
-      <line x1="-3.7" y1="-9" x2="3.7" y2="-9" stroke="#9E7B2F" />
-      <line x1="-4.5" y1="-6" x2="4.5" y2="-6" stroke="#4A6657" />
-      <line x1="-3.7" y1="-3" x2="3.7" y2="-3" stroke="#9E7B2F" />
-      <line x1="-3.7" y1="3" x2="3.7" y2="3" stroke="#9E7B2F" />
-      <line x1="-4.5" y1="6" x2="4.5" y2="6" stroke="#1B3B2B" />
-      <line x1="-3.7" y1="9" x2="3.7" y2="9" stroke="#9E7B2F" />
+      <line x1="-3.7" y1="-9" x2="3.7" y2="-9" stroke="#DFC072" />
+      <line x1="-4.5" y1="-6" x2="4.5" y2="-6" stroke="#78C7E8" />
+      <line x1="-3.7" y1="-3" x2="3.7" y2="-3" stroke="#DFC072" />
+      <line x1="-3.7" y1="3" x2="3.7" y2="3" stroke="#DFC072" />
+      <line x1="-4.5" y1="6" x2="4.5" y2="6" stroke="#5CA8FF" />
+      <line x1="-3.7" y1="9" x2="3.7" y2="9" stroke="#DFC072" />
     </g>
 
-    <!-- Double helix strands -->
+    <!-- Luminous blue & cyan double helix strands -->
     <path
       d="M 0 -13 C 7 -10, 7 -4, 0 0 C -7 4, -7 10, 0 13"
       fill="none"
-      stroke="#4A6657"
+      stroke="#78C7E8"
       stroke-width="2.4"
       stroke-linecap="round"
     />
     <path
       d="M 0 -13 C -7 -10, -7 -4, 0 0 C 7 4, 7 10, 0 13"
       fill="none"
-      stroke="#1B3B2B"
+      stroke="#5CA8FF"
       stroke-width="2.4"
       stroke-linecap="round"
     />
 
     <!-- Sharp click-tip node -->
-    <circle cx="0" cy="-14" r="1.6" fill="#1B3B2B" />
+    <circle cx="0" cy="-14" r="1.6" fill="#EEF4FF" />
   </g>
 </svg>

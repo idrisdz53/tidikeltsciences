@@ -1,7 +1,6 @@
 /**
- * Subtle ambient DNA background video blended into the warm ivory canvas.
- * Putting `mix-blend-multiply` directly on the fixed `<video>` inside MainLayout's
- * `isolate` stacking context blends the inverted grayscale DNA directly onto #F8F6F0.
+ * Ambient DNA background video matched natively to the deep navy (#040D21) canvas.
+ * Kept at restrained opacity so typography and elevated cards remain crisp and legible.
  */
 export function BackgroundVideo() {
   return (
@@ -12,7 +11,7 @@ export function BackgroundVideo() {
       muted
       playsInline
       preload="metadata"
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover opacity-[0.18] mix-blend-multiply motion-reduce:hidden [filter:grayscale(1)_invert(1)_contrast(1.35)_brightness(1.12)]"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover opacity-[0.42] motion-reduce:hidden"
     >
       <source src="/media/dna-background.mp4" type="video/mp4" />
     </video>

@@ -73,7 +73,7 @@ export function SubjectCard({ subject }) {
           {subject.level && (
             <span
               className={`mt-0.5 hidden font-mono text-[10px] uppercase tracking-wider md:block ${
-                isActive ? 'text-sage-tint/80' : 'text-ink-muted/80'
+                isActive ? 'text-canvas/80' : 'text-ink-muted/80'
               }`}
             >
               {isActive ? 'Module Active' : 'Planned'}
