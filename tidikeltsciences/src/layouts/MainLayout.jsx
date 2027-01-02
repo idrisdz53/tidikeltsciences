@@ -1,14 +1,18 @@
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
+import { BackgroundVideo } from '@/components/ui/BackgroundVideo';
 
 export function MainLayout({ children }) {
   return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+    <div className="relative isolate flex min-h-screen flex-col bg-canvas text-ink">
+      <BackgroundVideo />
       <Navbar />
-      <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-10 sm:px-8 sm:pt-14">
+      <main className="relative z-10 mx-auto w-full max-w-[1120px] flex-1 px-4 pt-10 sm:px-8 sm:pt-14">
         {children}
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }
