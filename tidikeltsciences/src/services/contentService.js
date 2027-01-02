@@ -1,3 +1,4 @@
+import { levels } from '@/data/levels';
 import { subjects } from '@/data/subjects';
 import { geneticsLessons } from '@/data/lessons/genetics';
 import { tdTpResources } from '@/data/tdTpResources';
@@ -8,8 +9,13 @@ const lessonsBySubject = {
   genetics: geneticsLessons,
 };
 
-export function getAllSubjects() {
-  return subjects;
+export function getAllLevels() {
+  return levels;
+}
+
+export function getAllSubjects({ levelCode = 'ALL' } = {}) {
+  if (levelCode === 'ALL') return subjects;
+  return subjects.filter((s) => s.levelCodes?.includes(levelCode));
 }
 
 export function getSubjectBySlug(subjectSlug) {
